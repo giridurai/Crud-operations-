@@ -1,0 +1,16 @@
+<h2>User Detail</h2>
+<div *ngIf="user">
+  <p>Name: {{ user.name }}</p>
+  <p>Email: {{ user.email }}</p>
+  <p>Phone: {{ user.phone }}</p>
+  <p>address : {{ user.address }}</p>
+  <p>Street: {{ user.address.street }}</p>
+  <p>City: {{ user.address.city }}</p>
+  <p>Suite: {{ user.address.suite }}</p>
+  <p>Zipcode: {{ user.address.zipcode }}</p>
+  <p>Company: {{ user.company.name }}</p>
+  <p>Catch Phrase: {{ user.company.catchPhrase }}</p>
+  <p>BS: {{ user.company.bs }}</p>
+  <p>Geo Latitude: {{ user.address.geo.lat }}</p>
+  <p>Geo Longitude: {{ user.address.geo.lng }}</p>
+</div>

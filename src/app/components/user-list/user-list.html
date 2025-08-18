@@ -1,0 +1,38 @@
+<a routerLink="/user/add">➕ Add User</a>
+<table>
+  <tr>
+    <th>ID</th>
+    <th>Name</th>
+    <th>Email</th>
+    <th>Phone</th>
+    <th>Address</th>
+    <th>Company</th>
+    <th>Geo</th>
+    <th>Actions</th>
+  </tr>
+  <tr *ngFor="let u of users">
+    <td>{{ u.id }}</td>
+    <td>{{ u.name }}</td>
+    <td>{{ u.email }}</td>
+    <td>{{ u.phone }}</td>
+    <td>
+      {{ u.address?.street }}, {{ u.address?.city }}, {{ u.address?.suite }} -
+      {{ u.address?.zipcode }}
+    </td>
+    <td>
+      {{ u.company?.name }}<br />
+      <i>{{ u.company?.catchPhrase }}</i>
+      <br />
+      {{ u.company?.bs }}
+    </td>
+    <td>
+      Lat: {{ u.address?.geo?.lat }}<br />
+      Lng: {{ u.address?.geo?.lng }}
+    </td>
+    <td>
+      <a [routerLink]="['/user/view', u.id]">View</a> |
+      <a [routerLink]="['/user/edit', u.id]">Edit</a> |
+      <button (click)="deleteUser(u.id)">Delete</button>
+    </td>
+  </tr>
+</table>

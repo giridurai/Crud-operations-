@@ -1,0 +1,55 @@
+<h2>{{ isEditMode ? "Edit" : "Add" }} User</h2>
+<form (ngSubmit)="onSubmit()" #userForm="ngForm">
+  <input name="name" [(ngModel)]="user.name" placeholder="Name" required />
+  <input name="email" [(ngModel)]="user.email" placeholder="Email" required />
+  <input name="phone" [(ngModel)]="user.phone" placeholder="Phone" required />
+  <input
+    name
+    checked="address.street"
+    [(ngModel)]="user.address.street"
+    placeholder="Street"
+  />
+  <input
+    name="address.city"
+    [(ngModel)]="user.address.city"
+    placeholder="
+City"
+  />
+  <input
+    name="address.suite"
+    [(ngModel)]="user.address.suite"
+    placeholder="Suite"
+  />
+  <input
+    name="address.zipcode"
+    [(ngModel)]="user.address.zipcode"
+    placeholder="Zipcode"
+  />
+  <input
+    name="company.name"
+    [(ngModel)]="user.company.name"
+    placeholder="Company Name"
+  />
+  <input
+    name="company.catchPhrase"
+    [(ngModel)]="user.company.catchPhrase"
+    placeholder="Company Catch Phrase"
+  />
+  <input
+    name="company.bs"
+    [(ngModel)]="user.company.bs"
+    placeholder="Company BS"
+  />
+  <input
+    name="address.geo.lat"
+    [(ngModel)]="user.address.geo.lat"
+    placeholder="Geo Latitude"
+  />
+  <input
+    name="address.geo.lng"
+    [(ngModel)]="user.address.geo.lng"
+    placeholder="Geo Longitude"
+  />
+  <br />
+  <button type="submit">{{ isEditMode ? "Update" : "Add" }}</button>
+</form>
